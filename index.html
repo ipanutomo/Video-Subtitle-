@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Subtitle Generator - CapCut Dynamic Pro + SRT Import</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app">
+        <h1>✨ CapCut Style <small>Dynamic Pro + SRT</small></h1>
+
+        <!-- Upload Video -->
+        <div class="card">
+            <label for="videoInput">📁 Pilih Video (.mp4, .webm)</label>
+            <input type="file" id="videoInput" accept="video/mp4,video/webm">
+        </div>
+
+        <!-- Styling & Custom Text Options -->
+        <div class="card">
+            <label>🎨 Kustomisasi Teks & Ukuran Font</label>
+            <!-- Toggle Background Solid -->
+            <div class="toggle-row">
+                <label for="solidBgToggle">🎬 Background Solid (video disembunyikan, hanya subtitle di atas
+                    warna)</label>
+                <div class="switch">
+                    <input type="checkbox" id="solidBgToggle" checked>
+                    <span class="slider-sw"></span>
+                </div>
+            </div>
+
+            <div id="solidBgOptions">
+                <div class="row-2col" style="margin-bottom: 10px;">
+                    <div>
+                        <label style="font-size:0.75rem;">Warna Background Solid</label>
+                        <div class="color-picker-group">
+                            <input type="color" id="solidBgColor" value="#000000">
+                            <span style="font-size:0.8rem;" id="solidBgColorVal">#000000</span>
+                        </div>
+                        <div class="preset-row" id="solidPresetRow">
+                            <button class="preset-dot active" data-color="#000000" style="background:#000000;"
+                                title="Hitam"></button>
+                            <button class="preset-dot" data-color="#FFFFFF" style="background:#FFFFFF;"
+                                title="Putih"></button>
+                            <button class="preset-dot" data-color="#00FF00" style="background:#00FF00;"
+                                title="Hijau"></button>
+                            <button class="preset-dot" data-color="#0000FF" style="background:#0000FF;"
+                                title="Biru"></button>
+                            <button class="preset-dot" data-color="#1A1F27" style="background:#1A1F27;"
+                                title="Dark Grey"></button>
+                        </div>
+                    </div>
+                    <div>
+                        <label style="font-size:0.75rem;">Info Ukuran</label>
+                        <div class="hint" id="sizeHint" style="margin-top:0; line-height:1.5;">
+                            Bitrate otomatis: <b>~800 kbps</b><br>
+                            Estimasi file kecil ✅
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row-2col" style="margin-bottom: 10px;">
+                <div>
+                    <label style="font-size:0.75rem;">Warna Teks Utama</label>
+                    <div class="color-picker-group">
+                        <input type="color" id="textColor" value="#FFD966">
+                        <span style="font-size:0.8rem;" id="textColorVal">#FFD966</span>
+                    </div>
+                </div>
+                <div>
+                    <label style="font-size:0.75rem;">Warna Background Teks</label>
+                    <div class="color-picker-group">
+                        <input type="color" id="bgColor" value="#000000">
+                        <input type="checkbox" id="useBg" checked title="Aktifkan Background"> <span
+                            style="font-size:0.8rem;">Aktif</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row-2col" style="margin-bottom: 10px;">
+                <div>
+                    <label style="font-size:0.75rem;">Mode Teks</label>
+                    <select id="animStyle">
+                        <option value="none">Normal (Auto-Wrap Kalimat)</option>
+                        <option value="word" selected>Per Kata (1 Baris Berganti Cepat)</option>
+                        <option value="typewriter">Typewriter (Syntax Style - Negoro Angin)</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="font-size:0.75rem;">Ukuran Font Dasar (px)</label>
+                    <input type="number" id="fontSizeInput" value="36" min="16" max="90" step="2">
+                </div>
+            </div>
+
+            <div class="row-2col" style="margin-top:8px;">
+                <div>
+                    <label style="font-size:0.75rem;">🎭 Tema Negoro Angin</label>
+                    <select id="negroTheme">
+                        <option value="classic" selected>Classic (Biru-Kuning)</option>
+                        <option value="matrix">Matrix (Hijau Neon)</option>
+                        <option value="sunset">Sunset (Oranye-Ungu)</option>
+                        <option value="cyberpunk">Cyberpunk (Pink-Cyan)</option>
+                        <option value="monokai">Monokai (Pro Code)</option>
+                        <option value="dracula">Dracula (Ungu Lembut)</option>
+                        <option value="nord">Nord (Biru Dingin)</option>
+                        <option value="tokyo">Tokyo Night (Biru-Pink)</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="font-size:0.75rem;">⌨️ Kecepatan Ketik</label>
+                    <select id="typingSpeed">
+                        <option value="slow">Lambat (0.15s/char)</option>
+                        <option value="normal" selected>Normal (0.08s/char)</option>
+                        <option value="fast">Cepat (0.04s/char)</option>
+                        <option value="instant">Instan (Langsung penuh)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row-2col" style="margin-top:8px;">
+                <div>
+                    <label style="font-size:0.75rem;">🖱️ Efek Kursor</label>
+                    <select id="cursorStyle">
+                        <option value="block" selected>Block (█)</option>
+                        <option value="line">Line (|)</option>
+                        <option value="underline">Underline (_)</option>
+                        <option value="blink">Block Berkedip</option>
+                        <option value="none">Tanpa Kursor</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="font-size:0.75rem;">📐 Gaya Tampilan</label>
+                    <select id="negroLayout">
+                        <option value="code" selected>Kode Editor (dengan header)</option>
+                        <option value="plain">Polos (hanya teks)</option>
+                        <option value="terminal">Terminal (prompt $)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row-2col">
+                <div>
+                    <label style="font-size:0.75rem;">Layout Posisi Vertikal</label>
+                    <select id="layoutPos">
+                        <option value="bottom" selected>Bawah (Bottom)</option>
+                        <option value="top">Atas (Top)</option>
+                        <option value="center">Tengah (Center)</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="font-size:0.75rem;">Perataan Teks</label>
+                    <select id="textAlign">
+                        <option value="center" selected>Tengah</option>
+                        <option value="left">Kiri</option>
+                        <option value="right">Kanan</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Subtitle JSON & Segment Editor + IMPORT SRT -->
+        <div class="card">
+            <label for="subtitleData">✏️ Data Subtitle (JSON)</label>
+            <textarea id="subtitleData">[
+  { "start": 0, "end": 2.5, "text": "Halo selamat datang di editor subtitle keren ini" },
+  { "start": 2.8, "end": 5.0, "text": "Tanpa outline hitam, teks jadi terlihat lebih bersih" },
+  { "start": 5.5, "end": 8.0, "text": "Atur ukuran font sesuai kebutuhan video kamu!" }
+]</textarea>
+
+            <div class="subtitle-toolbar">
+                <button class="tool-btn paste-btn" id="pasteBtn">📋 Paste</button>
+                <button class="tool-btn clear-btn" id="clearBtn">🗑️ Clear</button>
+                <button class="tool-btn" id="formatBtn">✨ Format</button>
+                <button class="tool-btn srt-btn" id="exportSrtBtn">💾 Export SRT</button>
+                <button class="tool-btn import-btn" id="importSrtBtn">📂 Import SRT</button>
+            </div>
+
+            <!-- Hidden file input for SRT import -->
+            <input type="file" id="srtFileInput" accept=".srt,text/plain" style="display:none;">
+
+            <div id="segmentEditor">
+                <label style="margin-top:10px; font-size:0.8rem;">📝 Editor Segmen Interaktif</label>
+                <div id="segmentList"></div>
+                <div style="display:flex; gap:8px; margin-top:8px;">
+                    <button class="tool-btn" id="addSegBtn">+ Tambah Segmen</button>
+                    <button class="tool-btn" id="sortSegBtn">⬆ Urutkan Waktu</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pilihan Resolusi & Format -->
+        <div class="card">
+            <label>📐 Resolusi & Format Output</label>
+            <div class="row-2col">
+                <select id="resolutionSelect">
+                    <option value="480x854">Hemat Data (480x854)</option>
+                    <option value="540x960">Standar Ringan (540x960)</option>
+                    <option value="720x1280" selected>TikTok / Reels (720x1280)</option>
+                    <option value="1080x1920">Full HD Vertical (1080x1920)</option>
+                    <option value="1280x720">YouTube Landscape (1280x720)</option>
+                </select>
+                <div>
+                    <select id="formatSelect">
+                        <option value="mp4" selected>MP4 (H.264) *</option>
+                        <option value="webm">WebM (Universal)</option>
+                    </select>
+                    <div class="hint" id="formatHint">* MP4 didukung tergantung browser</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Preview Box -->
+        <div class="preview-box">
+            <video id="sourceVideo" muted playsinline></video>
+            <canvas id="previewCanvas"></canvas>
+            <div class="preview-controls" id="previewControls" style="display:none;">
+                <button id="playPauseBtn">▶</button>
+                <input type="range" id="seekBar" min="0" max="100" step="0.1" value="0">
+                <span id="timeDisplay" style="font-size:0.75rem; color:#7a90a8;">0:00</span>
+            </div>
+        </div>
+
+        <!-- Render & Preview Buttons -->
+        <div class="render-row">
+            <button class="action-btn" id="renderBtn">▶ Mulai Render Video</button>
+            <button class="preview-btn" id="previewBtn">👁 Preview</button>
+        </div>
+
+        <div id="statusMessage" class="status-badge">📹 Pilih video & atur subtitle, lalu klik Render.</div>
+        <a href="#" id="downloadLink" class="download-link" download="capcut_subtitle.mp4">⬇️ Hasil video akan muncul di
+            sini</a>
+
+        <canvas id="canvas-preview" style="position:absolute;left:-9999px;top:0;width:1px;height:1px;"></canvas>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
